@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Manifest Fellowship — Setup Guide</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+background:#f0f4f8;color:#1a202c;padding:16px;max-width:640px;margin:0 auto}
+h1{font-size:26px;font-weight:900;color:#1a365d;margin-bottom:4px}
+.sub{font-size:13px;color:#a0aec0;margin-bottom:24px}
+.step{background:#fff;border-radius:14px;padding:20px;margin-bottom:14px;
+box-shadow:0 2px 8px rgba(0,0,0,.07);border-left:5px solid #e2e8f0}
+.step.active{border-left-color:#c9981a}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sn{width:34px;height:34px;border-radius:50%;background:#1a365d;
+color:#fff;display:flex;align-items:center;justify-content:center;
+font-weight:900;font-size:14px;flex-shrink:0}
+.step.active .sn{background:#c9981a}
+.st{font-size:16px;font-weight:800}
+.ss{font-size:11px;color:#a0aec0;margin-top:1px}
+p{font-size:14px;color:#4a5568;line-height:1.7;margin-bottom:8px}
+ol{padding-left:20px;margin:8px 0}
+li{font-size:14px;color:#4a5568;line-height:1.9;margin-bottom:2px}
+code{background:#edf2f7;padding:2px 7px;border-radius:5px;
+font-family:monospace;font-size:12px;color:#c53030;word-break:break-all}
+.cmd{background:#1a202c;color:#68d391;padding:12px 14px;
+border-radius:10px;font-family:monospace;font-size:12px;
+line-height:1.7;margin:10px 0;word-break:break-all}
+.note{background:#fffbeb;border:1px solid #f6e05e;border-radius:10px;
+padding:12px 14px;font-size:13px;color:#744210;margin-top:10px;line-height:1.6}
+.warn{background:#fff5f5;border:1px solid #feb2b2;border-radius:10px;
+padding:12px 14px;font-size:13px;color:#742a2a;margin-top:10px;line-height:1.6}
+.chip{display:inline-block;background:#e9d8fd;color:#553c9a;
+padding:2px 9px;border-radius:12px;font-size:11px;font-weight:700;margin:2px}
+.chip.g{background:#c6f6d5;color:#276749}
+.chip.r{background:#fed7d7;color:#c53030}
+.urls{background:linear-gradient(135deg,#1a365d,#2c5282);
+border-radius:14px;padding:20px;margin-top:20px;color:#fff}
+.urls h3{font-size:16px;font-weight:800;margin-bottom:14px}
+.url-row{margin-bottom:10px}
+.url-lbl{font-size:11px;font-weight:700;text-transform:uppercase;
+letter-spacing:.06em;color:rgba(255,255,255,.6);margin-bottom:4px}
+.url-val{background:rgba(255,255,255,.12);border-radius:8px;padding:9px 12px;
+font-family:monospace;font-size:13px;color:#fff;word-break:break-all}
+.divider{border:none;border-top:2px solid #e2e8f0;margin:20px 0}
+</style>
+</head>
+<body>
+
+<h1>&#9997;&#65039; Manifest Fellowship</h1>
+<p class="sub">Setup Guide v7 — Follow these steps in order</p>
+
+<div class="step active">
+    <div class="sh"><div class="sn">1</div>
+    <div><div class="st">Deploy the Files</div>
+    <div class="ss">Copy the app into XAMPP</div></div></div>
+    <ol>
+        <li>Open File Explorer &rarr; go to <code>C:\xampp\htdocs\</code></li>
+        <li>Delete the existing <code>fellowship</code> folder if it exists</li>
+        <li>Extract this zip file</li>
+        <li>Rename the extracted folder to exactly <code>fellowship</code></li>
+        <li>Place it inside <code>C:\xampp\htdocs\</code></li>
+    </ol>
+    <div class="note">Final path must be <code>C:\xampp\htdocs\fellowship\index.php</code></div>
+</div>
+
+<div class="step">
+    <div class="sh"><div class="sn">2</div>
+    <div><div class="st">Start XAMPP</div>
+    <div class="ss">Both Apache and MySQL must be green</div></div></div>
+    <ol>
+        <li>Open XAMPP Control Panel</li>
+        <li>Click <strong>Start</strong> next to <strong>Apache</strong> &rarr; wait for green</li>
+        <li>Click <strong>Start</strong> next to <strong>MySQL</strong> &rarr; wait for green</li>
+    </ol>
+    <div class="warn">If Apache shows a port like 8080 instead of 80, you will need to use
+    <code>http://localhost:8080/fellowship/</code> everywhere instead of the normal URL.</div>
+</div>
+
+<div class="step">
+    <div class="sh"><div class="sn">3</div>
+    <div><div class="st">Set Up the Database</div>
+    <div class="ss">Run once in phpMyAdmin — choose the right file</div></div></div>
+
+    <p><strong>Do you have existing member data from a previous version?</strong></p>
+    <p><span class="chip g">YES — I have data</span> &rarr; run <code>alter_v6.sql</code>, then <code>alter_v8.sql</code><br>
+    Adds new columns and tables (campuses, academic data verification, terms). Zero data is deleted. Both are safe to re-run.</p>
+    <p><span class="chip r">NO — Starting fresh</span> &rarr; run <code>setup.sql</code><br>
+    Builds everything from scratch, already includes the v8 tables/columns.</p>
+    <div class="warn"><code>config.php</code> in this zip ships with <strong>placeholder</strong>
+    database credentials so nothing real ever gets committed to a public place by mistake.
+    Before uploading to InfinityFree, edit <code>config.php</code> and fill in your actual
+    <code>$DB_HOST</code>/<code>$DB_NAME</code>/<code>$DB_USER</code>/<code>$DB_PASS</code>
+    from the InfinityFree control panel &rarr; MySQL Databases page.</div>
+
+    <p><strong>How to run:</strong></p>
+    <ol>
+        <li>Open <code>http://localhost/phpmyadmin</code></li>
+        <li>Click the <strong>SQL</strong> tab</li>
+        <li>Open the .sql file in Notepad &rarr; Select All &rarr; Copy</li>
+        <li>Paste into the SQL box &rarr; click <strong>Go</strong></li>
+        <li>Green success message = done</li>
+    </ol>
+    <div class="note">&#9989; QR tokens are automatically generated for all existing members the moment any page loads. No extra action needed.</div>
+</div>
+
+<div class="step">
+    <div class="sh"><div class="sn">4</div>
+    <div><div class="st">Open the App</div>
+    <div class="ss">Confirm it loads correctly</div></div></div>
+    <ol>
+        <li>Open Chrome on the laptop</li>
+        <li>Go to <code>http://localhost/fellowship/</code></li>
+        <li>The check-in screen should load with counters at the top</li>
+        <li>If you see a database error — go back to Step 3</li>
+    </ol>
+</div>
+
+<div class="step">
+    <div class="sh"><div class="sn">5</div>
+    <div><div class="st">Connect Phones to the Network</div>
+    <div class="ss">Registration team phone access</div></div></div>
+    <ol>
+        <li>On the laptop: <strong>Settings &rarr; Mobile Hotspot</strong> &rarr; turn on</li>
+        <li>Connect team phones to that hotspot</li>
+        <li>On the laptop, open Command Prompt and type <code>ipconfig</code></li>
+        <li>Find the <strong>IPv4 Address</strong> (e.g. <code>192.168.137.1</code>)</li>
+        <li>Phones open: <code>http://192.168.137.1/fellowship/</code></li>
+    </ol>
+    <div class="warn">If phones cannot connect: open Command Prompt <strong>as Administrator</strong> and run:<br>
+    <div class="cmd">netsh advfirewall firewall add rule name="XAMPP Apache" dir=in action=allow protocol=TCP localport=80</div></div>
+</div>
+
+<div class="step">
+    <div class="sh"><div class="sn">6</div>
+    <div><div class="st">QR Scanner — Where It Works</div>
+    <div class="ss">Camera access rules by device</div></div></div>
+    <p><span class="chip g">&#10003; Laptop</span> Open scanner at <code>http://localhost/fellowship/scanner.php</code> — camera auto-starts.</p>
+    <p><span class="chip g">&#10003; Android (Chrome)</span> Open via IP link. Chrome asks for camera permission — tap <strong>Allow</strong>. Must be Chrome, not Samsung Browser or other browsers.</p>
+    <p><span class="chip r">&#10005; iPhone</span> iOS blocks camera on HTTP links. Use the iPhone native camera app to scan QR codes — it opens the check-in page automatically. No app needed.</p>
+    <div class="note">Every page also has a <strong>manual token entry</strong> as fallback. Paste the member QR link and tap Check In — works on all devices.</div>
+</div>
+
+<div class="step">
+    <div class="sh"><div class="sn">7</div>
+    <div><div class="st">Every Monday Checklist</div>
+    <div class="ss">Before members arrive</div></div></div>
+    <ol>
+        <li>XAMPP &rarr; Apache green, MySQL green</li>
+        <li>Turn on laptop hotspot</li>
+        <li>Open <code>http://localhost/fellowship/</code> &rarr; confirm loads</li>
+        <li><strong>Admin Panel &rarr; Open Today's Session</strong></li>
+        <li>Copy the online check-in link that appears</li>
+        <li>Paste into Google Meet chat before livestream</li>
+        <li>Share IP address with registration team</li>
+    </ol>
+    <div class="note">After session: Admin &rarr; Close Session &rarr; Reports &rarr; today's date &rarr; Download All Reports. Share First Timers CSV with pastoral team.</div>
+</div>
+
+<div class="divider"></div>
+
+<div class="urls">
+    <h3>&#10022; Quick Reference URLs</h3>
+    <div class="url-row">
+        <div class="url-lbl">Check-In Screen (laptop)</div>
+        <div class="url-val">http://localhost/fellowship/</div>
+    </div>
+    <div class="url-row">
+        <div class="url-lbl">QR Scanner (laptop only)</div>
+        <div class="url-val">http://localhost/fellowship/scanner.php</div>
+    </div>
+    <div class="url-row">
+        <div class="url-lbl">Admin Panel (laptop)</div>
+        <div class="url-val">http://localhost/fellowship/admin.php</div>
+    </div>
+    <div class="url-row">
+        <div class="url-lbl">Phones — replace IP with yours</div>
+        <div class="url-val">http://192.168.137.1/fellowship/</div>
+    </div>
+    <div class="url-row">
+        <div class="url-lbl">phpMyAdmin (database)</div>
+        <div class="url-val">http://localhost/phpmyadmin</div>
+    </div>
+</div>
+
+</body>
+</html>
